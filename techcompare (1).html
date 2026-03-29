@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Compare — قارن بذكاء</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   VARIABLES & RESET
+═══════════════════════════════════════ */
+:root {
+  --primary: #0057FF;
+  --primary-dark: #003FCC;
+  --primary-light: #EEF3FF;
+  --primary-mid: #C7D9FF;
+  --accent: #FF6B2B;
+  --dark: #0A0F1E;
+  --text: #1A2035;
+  --sub: #4A5568;
+  --muted: #8A95A8;
+  --border: #E8ECF4;
+  --bg: #F4F7FC;
+  --white: #FFFFFF;
+  --green: #00C37A;
+  --green-bg: #E8FFF5;
+  --red: #FF3D5A;
+  --red-bg: #FFF0F3;
+  --yellow: #FFB800;
+  --yellow-bg: #FFFAEB;
+  --card: 0 2px 8px rgba(0,0,0,.06), 0 12px 32px rgba(0,87,255,.05);
+  --card-hover: 0 8px 24px rgba(0,87,255,.14), 0 24px 48px rgba(0,87,255,.08);
+  --r: 16px;
+  --nav-h: 68px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+button{cursor:pointer;font-family:'Cairo',sans-serif;}
+input{font-family:'Cairo',sans-serif;}
+img{display:block;}
+
+/* ═══════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════ */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--primary-mid);border-radius:3px;}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+.nav {
+  position: fixed;top:0;left:0;right:0;z-index:1000;
+  height: var(--nav-h);
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  box-shadow: 0 2px 16px rgba(0,87,255,.07);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px;
+  cursor: pointer;
+}
+.nav-logo .tc { color: var(--primary); }
+.nav-logo .logo-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--primary), #4A90FF);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; color: white; font-weight: 900;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 4px; list-style: none;
+}
+.nav-links a {
+  padding: 8px 16px; border-radius: 10px; font-size: .92rem; font-weight: 600;
+  color: var(--sub); transition: all .2s;
+}
+.nav-links a:hover, .nav-links a.active { background: var(--primary-light); color: var(--primary); }
+.nav-cta {
+  background: var(--primary); color: white !important;
+  padding: 10px 22px !important; border-radius: 10px !important;
+  font-weight: 700 !important; transition: background .2s !important;
+}
+.nav-cta:hover { background: var(--primary-dark) !important; }
+.nav-mobile-btn { display:none; background:none; border:none; font-size:1.4rem; }
+
+/* ═══════════════════════════════════════
+   PAGES
+═══════════════════════════════════════ */
+.page { display: none; padding-top: var(--nav-h); min-height: 100vh; }
+.page.active { display: block; }
+
+/* ═══════════════════════════════════════
+   PAGE: HOME
+═══════════════════════════════════════ */
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #001B66 0%, #0057FF 55%, #338BFF 100%);
+  padding: 70px 40px 60px;
+  text-align: center;
+  color: white;
+  position: relative; overflow: hidden;
+}
+.hero-blobs .b1,.hero-blobs .b2,.hero-blobs .b3 {
+  position:absolute; border-radius:50%; pointer-events:none;
+}
+.b1{width:500px;height:500px;background:rgba(255,255,255,.05);top:-150px;right:-100px;}
+.b2{width:300px;height:300px;background:rgba(255,107,43,.12);bottom:-80px;left:-60px;}
+.b3{width:200px;height:200px;background:rgba(255,255,255,.04);top:40%;left:10%;}
+.hero-inner{position:relative;z-index:1;max-width:760px;margin:0 auto;}
+.hero-badge {
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(12px);
+  border:1px solid rgba(255,255,255,.25);border-radius:100px;
+  padding:8px 20px;font-size:.82rem;font-weight:700;margin-bottom:24px;
+}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);font-weight:900;line-height:1.2;margin-bottom:18px;}
+.hero h1 em{font-style:normal;color:#93C5FD;}
+.hero-sub{font-size:1.05rem;opacity:.88;line-height:1.8;max-width:560px;margin:0 auto 36px;}
+
+/* Hero Compare Box */
+.hero-compare-box {
+  background: rgba(255,255,255,.12);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.25);border-radius:20px;
+  padding:28px 32px;max-width:700px;margin:0 auto;
+}
+.hcb-title{font-size:.85rem;font-weight:700;opacity:.8;margin-bottom:16px;text-align:right;}
+.hcb-row{display:grid;grid-template-columns:1fr 44px 1fr;gap:12px;align-items:center;}
+.hcb-select-wrap{position:relative;}
+.hcb-input{
+  width:100%;padding:13px 16px;
+  background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:12px;color:white;font-family:'Cairo',sans-serif;font-size:.93rem;
+  direction:rtl;transition:all .2s;
+}
+.hcb-input::placeholder{color:rgba(255,255,255,.65);}
+.hcb-input:focus{outline:none;background:rgba(255,255,255,.28);border-color:rgba(255,255,255,.6);}
+.hcb-dropdown{
+  position:absolute;top:calc(100%+6px);left:0;right:0;
+  background:white;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.18);
+  z-index:200;max-height:220px;overflow-y:auto;display:none;
+}
+.hcb-dropdown.open{display:block;}
+.hcb-di{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  cursor:pointer;border-bottom:1px solid var(--border);
+  transition:background .15s;color:var(--text);
+}
+.hcb-di:last-child{border-bottom:none;}
+.hcb-di:hover{background:var(--primary-light);}
+.hcb-di .de{font-size:1.3rem;flex-shrink:0;}
+.hcb-di .dn{font-size:.85rem;font-weight:700;}
+.hcb-di .db{font-size:.75rem;color:var(--muted);}
+.vs-circle{
+  width:44px;height:44px;border-radius:50%;
+  background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:.82rem;flex-shrink:0;
+}
+.hero-compare-btn{
+  width:100%;margin-top:16px;padding:15px;
+  background:white;color:var(--primary);
+  border:none;border-radius:12px;font-size:1.05rem;font-weight:800;
+  transition:transform .2s,box-shadow .2s;box-shadow:0 4px 20px rgba(0,0,0,.15);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.hero-compare-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.2);}
+.hero-compare-btn:disabled{opacity:.5;cursor:not-allowed;}
+
+/* Stats */
+.stats-bar{
+  display:flex;justify-content:center;gap:0;
+  background:var(--white);border-bottom:1px solid var(--border);
+}
+.stat-item{
+  flex:1;max-width:220px;text-align:center;padding:20px 10px;
+  border-left:1px solid var(--border);
+}
+.stat-item:last-child{border-left:none;}
+.stat-num{font-size:1.8rem;font-weight:900;color:var(--primary);line-height:1;}
+.stat-label{font-size:.78rem;color:var(--muted);font-weight:600;margin-top:4px;}
+
+/* Section */
+.section{max-width:1200px;margin:0 auto;padding:60px 24px;}
+.sec-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;}
+.sec-title{font-size:1.25rem;font-weight:800;color:var(--dark);}
+.sec-title::before{content:'';display:inline-block;width:4px;height:20px;background:var(--primary);border-radius:2px;margin-left:10px;vertical-align:middle;}
+.sec-link{font-size:.88rem;font-weight:700;color:var(--primary);display:flex;align-items:center;gap:4px;}
+.sec-link:hover{text-decoration:underline;}
+
+/* Brands Row */
+.brands-scroll{
+  display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;
+}
+.brands-scroll::-webkit-scrollbar{height:3px;}
+.brand-chip{
+  flex-shrink:0;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:14px 18px;min-width:90px;cursor:pointer;
+  transition:all .2s;
+}
+.brand-chip:hover,.brand-chip.active{border-color:var(--primary);background:var(--primary-light);}
+.brand-chip .bi{font-size:1.8rem;}
+.brand-chip .bn{font-size:.75rem;font-weight:700;color:var(--sub);}
+
+/* Categories */
+.cats-grid{display:flex;gap:12px;flex-wrap:wrap;}
+.cat-chip{
+  display:flex;align-items:center;gap:8px;
+  background:var(--white);border:1.5px solid var(--border);border-radius:100px;
+  padding:10px 20px;cursor:pointer;transition:all .2s;font-size:.9rem;font-weight:600;
+}
+.cat-chip:hover,.cat-chip.active{border-color:var(--primary);background:var(--primary-light);color:var(--primary);}
+
+/* Devices Grid */
+.devices-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px;}
+.device-card{
+  background:var(--white);border-radius:var(--r);
+  border:1.5px solid var(--border);overflow:hidden;
+  transition:all .25s;cursor:pointer;
+}
+.device-card:hover{border-color:var(--primary);box-shadow:var(--card-hover);transform:translateY(-4px);}
+.dc-img-wrap{
+  background:linear-gradient(135deg,#F0F4FF,#E8ECF6);
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:4rem;position:relative;
+}
+.dc-new-badge{
+  position:absolute;top:10px;right:10px;
+  background:var(--accent);color:white;font-size:.65rem;font-weight:800;
+  padding:3px 8px;border-radius:100px;
+}
+.dc-body{padding:14px;}
+.dc-brand{font-size:.72rem;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.5px;}
+.dc-name{font-size:.92rem;font-weight:800;color:var(--dark);margin:3px 0 6px;line-height:1.3;}
+.dc-price{font-size:.85rem;font-weight:700;color:var(--sub);}
+.dc-score{
+  display:flex;align-items:center;gap:6px;margin-top:8px;
+}
+.dc-score-bar{flex:1;height:4px;background:var(--border);border-radius:2px;overflow:hidden;}
+.dc-score-fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--green));border-radius:2px;}
+.dc-score-num{font-size:.72rem;font-weight:700;color:var(--muted);}
+
+/* Popular Compares */
+.compare-list{display:flex;flex-direction:column;gap:12px;}
+.compare-row{
+  background:var(--white);border:1.5px solid var(--border);border-radius:14px;
+  padding:16px 20px;display:flex;align-items:center;gap:16px;
+  cursor:pointer;transition:all .2s;
+}
+.compare-row:hover{border-color:var(--primary);box-shadow:var(--card);}
+.cr-devices{display:flex;align-items:center;gap:10px;}
+.cr-emoji{font-size:2rem;}
+.cr-vs{font-size:.75rem;font-weight:900;color:var(--muted);padding:0 6px;}
+.cr-info{flex:1;}
+.cr-name{font-size:.9rem;font-weight:800;color:var(--dark);}
+.cr-meta{font-size:.75rem;color:var(--muted);margin-top:2px;}
+.cr-arrow{font-size:1.2rem;color:var(--muted);}
+
+/* Blog Cards */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.blog-card{
+  background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);
+  overflow:hidden;cursor:pointer;transition:all .25s;
+}
+.blog-card:hover{border-color:var(--primary);transform:translateY(-3px);box-shadow:var(--card-hover);}
+.blog-thumb{
+  height:140px;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+}
+.blog-body{padding:16px;}
+.blog-cat{font-size:.7rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.blog-title{font-size:.9rem;font-weight:800;color:var(--dark);line-height:1.4;margin-bottom:8px;}
+.blog-date{font-size:.75rem;color:var(--muted);}
+
+/* ═══════════════════════════════════════
+   PAGE: DEVICES
+═══════════════════════════════════════ */
+.page-header{
+  background:linear-gradient(135deg,#001B66,#0057FF);
+  color:white;padding:40px 40px 36px;
+}
+.page-header h1{font-size:1.8rem;font-weight:900;margin-bottom:8px;}
+.page-header p{opacity:.85;font-size:.95rem;}
+
+.devices-toolbar{
+  background:var(--white);border-bottom:1px solid var(--border);
+  padding:16px 40px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.search-input-wrap{
+  flex:1;min-width:200px;position:relative;
+}
+.search-input-wrap input{
+  width:100%;padding:11px 42px 11px 16px;
+  border:1.5px solid var(--border);border-radius:10px;
+  font-size:.93rem;direction:rtl;transition:all .2s;
+}
+.search-input-wrap input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(0,87,255,.1);}
+.search-input-wrap .si{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);}
+.filter-btn{
+  padding:11px 18px;border:1.5px solid var(--border);border-radius:10px;
+  background:var(--white);font-size:.88rem;font-weight:600;color:var(--sub);
+  transition:all .2s;display:flex;align-items:center;gap:6px;
+}
+.filter-btn:hover,.filter-btn.active{border-color:var(--primary);color:var(--primary);background:var(--primary-light);}
+
+.devices-layout{display:grid;grid-template-columns:240px 1fr;gap:0;min-height:60vh;}
+.sidebar{
+  background:var(--white);border-left:1px solid var(--border);
+  padding:24px 20px;
+}
+.sidebar-section{margin-bottom:28px;}
+.sidebar-title{font-size:.82rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;}
+.sidebar-item{
+  display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;
+  cursor:pointer;transition:all .15s;margin-bottom:4px;
+  font-size:.88rem;font-weight:600;color:var(--sub);
+}
+.sidebar-item:hover{background:var(--primary-light);color:var(--primary);}
+.sidebar-item.active{background:var(--primary-light);color:var(--primary);}
+.sidebar-item .si-icon{font-size:1.1rem;width:24px;text-align:center;}
+.sidebar-item .si-count{margin-right:auto;background:var(--border);color:var(--muted);font-size:.7rem;font-weight:700;padding:2px 8px;border-radius:100px;}
+.sidebar-item.active .si-count{background:var(--primary);color:white;}
+
+.devices-content{padding:24px;}
+.devices-sort{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;}
+.sort-label{font-size:.85rem;color:var(--muted);}
+.sort-select{padding:8px 14px;border:1.5px solid var(--border);border-radius:8px;font-family:'Cairo',sans-serif;font-size:.85rem;color:var(--text);}
+
+/* ═══════════════════════════════════════
+   PAGE: COMPARE
+═══════════════════════════════════════ */
+.compare-selector{
+  background:linear-gradient(135deg,#001B66,#0057FF);
+  padding:50px 40px;color:white;
+}
+.cs-inner{max-width:900px;margin:0 auto;text-align:center;}
+.cs-inner h1{font-size:2rem;font-weight:900;margin-bottom:10px;}
+.cs-inner p{opacity:.85;margin-bottom:36px;}
+.cs-boxes{display:grid;grid-template-columns:1fr 60px 1fr;gap:16px;align-items:start;}
+.cs-box label{display:block;font-size:.8rem;font-weight:700;opacity:.75;margin-bottom:8px;text-align:right;}
+.cs-input{
+  width:100%;padding:14px 18px;
+  background:rgba(255,255,255,.15);backdrop-filter:blur(12px);
+  border:1.5px solid rgba(255,255,255,.3);border-radius:12px;
+  color:white;font-family:'Cairo',sans-serif;font-size:.95rem;direction:rtl;
+}
+.cs-input::placeholder{color:rgba(255,255,255,.6);}
+.cs-input:focus{outline:none;background:rgba(255,255,255,.25);border-color:rgba(255,255,255,.6);}
+.cs-dropdown{
+  position:absolute;top:calc(100%+6px);left:0;right:0;
+  background:white;border-radius:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.18);
+  z-index:200;max-height:250px;overflow-y:auto;display:none;
+}
+.cs-dropdown.open{display:block;}
+.cs-di{
+  display:flex;align-items:center;gap:10px;padding:12px 16px;
+  cursor:pointer;border-bottom:1px solid var(--border);
+  transition:background .15s;color:var(--text);
+}
+.cs-di:last-child{border-bottom:none;}
+.cs-di:hover{background:var(--primary-light);}
+.cs-vs{
+  width:60px;height:60px;border-radius:50%;
+  background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.4);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1rem;margin-top:28px;flex-shrink:0;
+}
+.cs-sel{
+  margin-top:10px;padding:12px 16px;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.3);
+  border-radius:10px;display:none;align-items:center;gap:12px;
+}
+.cs-sel.show{display:flex;}
+.cs-sel-name{font-weight:700;font-size:.9rem;}
+.cs-sel-price{font-size:.78rem;opacity:.75;margin-top:2px;}
+.cs-clear{margin-right:auto;background:rgba(255,255,255,.2);border:none;color:white;width:28px;height:28px;border-radius:50%;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.cs-btn{
+  width:100%;max-width:900px;margin:20px auto 0;display:flex;
+  padding:16px;background:white;color:var(--primary);
+  border:none;border-radius:12px;font-size:1.05rem;font-weight:800;
+  justify-content:center;align-items:center;gap:10px;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);transition:all .2s;
+}
+.cs-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.2);}
+.cs-btn:disabled{opacity:.45;cursor:not-allowed;}
+
+/* Result */
+.compare-result{max-width:1100px;margin:0 auto;padding:32px 24px;}
+.winner-strip{
+  background:linear-gradient(135deg,#00875A,#00C37A);
+  color:white;border-radius:16px;padding:22px 28px;
+  display:flex;align-items:center;gap:16px;margin-bottom:20px;
+}
+.ws-icon{font-size:2.5rem;}
+.ws-text strong{font-size:1.1rem;font-weight:800;display:block;}
+.ws-text span{font-size:.88rem;opacity:.88;}
+
+.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.rc{
+  background:var(--white);border-radius:var(--r);padding:28px;
+  border:2px solid var(--border);transition:border-color .2s;
+}
+.rc.winner{border-color:var(--green);}
+.rc-top{display:flex;align-items:flex-start;gap:14px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--border);}
+.rc-emoji{font-size:2.8rem;background:linear-gradient(135deg,#F0F4FF,#E8ECF6);border-radius:12px;width:64px;height:64px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rc-name{font-size:1.05rem;font-weight:900;color:var(--dark);}
+.rc-brand{font-size:.78rem;color:var(--muted);margin-top:2px;}
+.rc-price{margin-right:auto;background:var(--primary-light);color:var(--primary);font-weight:800;padding:6px 14px;border-radius:10px;font-size:.95rem;white-space:nowrap;}
+.winner-tag{display:block;text-align:center;font-size:.7rem;font-weight:800;color:var(--green);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+
+.specs-table{width:100%;border-collapse:collapse;margin-bottom:20px;}
+.specs-table tr{border-bottom:1px solid var(--border);}
+.specs-table tr:last-child{border-bottom:none;}
+.specs-table td{padding:9px 12px;font-size:.85rem;}
+.specs-table td:first-child{color:var(--muted);font-weight:600;width:40%;}
+.specs-table td:last-child{font-weight:700;color:var(--dark);}
+.specs-table tr.better td:last-child{color:var(--green);font-weight:800;}
+.specs-table tr.better{background:var(--green-bg);}
+
+.pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px;}
+.pc-box{border-radius:12px;padding:14px;}
+.pc-box.pros{background:var(--green-bg);}
+.pc-box.cons{background:var(--red-bg);}
+.pc-title{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;}
+.pc-box.pros .pc-title{color:var(--green);}
+.pc-box.cons .pc-title{color:var(--red);}
+.pc-list{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.pc-list li{font-size:.8rem;display:flex;gap:6px;align-items:flex-start;line-height:1.5;}
+
+.score-wrap{padding-top:16px;border-top:1px solid var(--border);}
+.score-top{display:flex;justify-content:space-between;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:8px;}
+.score-num{color:var(--primary) !important;}
+.score-track{background:var(--border);border-radius:100px;height:8px;overflow:hidden;}
+.score-fill{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--primary),var(--green));transition:width 1s cubic-bezier(.4,0,.2,1);}
+
+.price-strip{background:var(--white);border-radius:var(--r);padding:28px;margin-bottom:20px;border:1.5px solid var(--border);}
+.ptable{width:100%;border-collapse:collapse;}
+.ptable th{text-align:right;font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;padding:10px 14px;border-bottom:2px solid var(--border);}
+.ptable td{padding:13px 14px;font-size:.9rem;border-bottom:1px solid var(--border);vertical-align:middle;}
+.ptable tr:last-child td{border-bottom:none;}
+.ptable tr:hover td{background:var(--bg);}
+.ptable .sn{font-weight:700;}
+.ptable .pt{font-weight:800;color:var(--primary);}
+.ptable .best-tag{background:var(--green-bg);color:var(--green);font-size:.7rem;font-weight:700;padding:3px 10px;border-radius:100px;}
+
+.verdict{background:linear-gradient(135deg,#001B66,#0057FF);color:white;border-radius:var(--r);padding:28px;}
+.verdict .sec-title{color:white;}
+.verdict .sec-title::before{background:white;}
+.verdict-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;}
+.verdict-card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:12px;padding:18px;text-align:center;}
+.vc-icon{font-size:2rem;margin-bottom:8px;}
+.vc-label{font-size:.72rem;opacity:.75;font-weight:600;margin-bottom:4px;}
+.vc-val{font-size:.9rem;font-weight:800;}
+
+/* ═══════════════════════════════════════
+   PAGE: BLOG
+═══════════════════════════════════════ */
+.blog-page-grid{display:grid;grid-template-columns:1fr 300px;gap:24px;max-width:1200px;margin:0 auto;padding:40px 24px;}
+.blog-main-grid{display:flex;flex-direction:column;gap:20px;}
+.blog-article{
+  background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);
+  overflow:hidden;cursor:pointer;transition:all .25s;display:flex;gap:0;
+}
+.blog-article:hover{border-color:var(--primary);box-shadow:var(--card-hover);}
+.ba-thumb{min-width:180px;width:180px;height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem;background:linear-gradient(135deg,#F0F4FF,#E8ECF6);flex-shrink:0;}
+.ba-body{padding:20px;}
+.ba-cat{font-size:.7rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+.ba-title{font-size:1rem;font-weight:800;color:var(--dark);line-height:1.4;margin-bottom:8px;}
+.ba-excerpt{font-size:.83rem;color:var(--sub);line-height:1.7;margin-bottom:10px;}
+.ba-meta{font-size:.75rem;color:var(--muted);}
+.blog-sidebar{}
+.bs-card{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:20px;margin-bottom:16px;}
+.bs-title{font-size:.9rem;font-weight:800;color:var(--dark);margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+.bs-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.bs-tag{background:var(--primary-light);color:var(--primary);font-size:.78rem;font-weight:600;padding:6px 14px;border-radius:100px;cursor:pointer;}
+.bs-tag:hover{background:var(--primary);color:white;}
+
+/* ═══════════════════════════════════════
+   PAGE: ABOUT
+═══════════════════════════════════════ */
+.about-hero{
+  background:linear-gradient(135deg,#001B66,#0057FF);
+  color:white;text-align:center;padding:60px 40px;
+}
+.about-hero h1{font-size:2.2rem;font-weight:900;margin-bottom:12px;}
+.about-hero p{opacity:.88;font-size:1.05rem;max-width:560px;margin:0 auto;}
+.about-content{max-width:900px;margin:0 auto;padding:50px 24px;}
+.about-card{background:var(--white);border-radius:var(--r);padding:36px;border:1.5px solid var(--border);margin-bottom:20px;}
+.about-card h2{font-size:1.2rem;font-weight:800;color:var(--dark);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.about-card p{color:var(--sub);line-height:1.85;font-size:.95rem;}
+.about-features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;}
+.af-card{background:var(--bg);border-radius:14px;padding:24px;text-align:center;}
+.af-icon{font-size:2rem;margin-bottom:12px;}
+.af-title{font-size:.95rem;font-weight:800;color:var(--dark);margin-bottom:8px;}
+.af-desc{font-size:.83rem;color:var(--sub);line-height:1.7;}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--dark);color:white;
+  padding:48px 40px 28px;margin-top:40px;
+}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px;}
+.footer-logo{font-size:1.4rem;font-weight:900;color:white;margin-bottom:12px;}
+.footer-logo span{color:#4A90FF;}
+.footer-desc{font-size:.85rem;color:rgba(255,255,255,.55);line-height:1.8;}
+.footer-col-title{font-size:.8rem;font-weight:800;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.5px;margin-bottom:14px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.footer-links a{font-size:.88rem;color:rgba(255,255,255,.6);transition:color .2s;cursor:pointer;}
+.footer-links a:hover{color:white;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:.82rem;color:rgba(255,255,255,.4);}
+.footer-badges{display:flex;gap:10px;}
+.f-badge{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 12px;font-size:.75rem;color:rgba(255,255,255,.5);}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--dark);color:white;padding:12px 24px;border-radius:100px;
+  font-size:.88rem;font-weight:600;opacity:0;transition:all .3s;z-index:9999;
+  pointer-events:none;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* ═══════════════════════════════════════
+   ANIMATIONS
+═══════════════════════════════════════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.fade-in{animation:fadeUp .4s ease both;}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:900px){
+  .nav{padding:0 18px;}
+  .nav-links{display:none;}
+  .nav-mobile-btn{display:block;}
+  .hero{padding:40px 20px 36px;}
+  .hcb-row,.cs-boxes{grid-template-columns:1fr;}
+  .vs-circle,.cs-vs{display:none;}
+  .devices-layout{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .result-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .about-features{grid-template-columns:1fr;}
+  .verdict-row{grid-template-columns:1fr 1fr;}
+  .blog-page-grid{grid-template-columns:1fr;}
+  .blog-article{flex-direction:column;}
+  .ba-thumb{width:100%;height:120px;}
+  .stats-bar{flex-wrap:wrap;}
+  .stat-item{min-width:50%;}
+  .devices-toolbar{padding:12px 18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-logo" onclick="goTo('home')">
+    <div class="logo-icon">TC</div>
+    <span>Tech<span class="tc">Compare</span></span>
+  </div>
+  <ul class="nav-links">
+    <li><a onclick="goTo('home')" class="active" id="nav-home">الرئيسية</a></li>
+    <li><a onclick="goTo('devices')" id="nav-devices">الأجهزة</a></li>
+    <li><a onclick="goTo('compare')" id="nav-compare">المقارنة</a></li>
+    <li><a onclick="goTo('blog')" id="nav-blog">المدونة</a></li>
+    <li><a onclick="goTo('about')" id="nav-about">من نحن</a></li>
+    <li><a onclick="goTo('compare')" class="nav-cta">قارن دلوقتي ⚡</a></li>
+  </ul>
+  <button class="nav-mobile-btn" onclick="toggleMobileMenu()">☰</button>
+</nav>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-blobs"><div class="b1"></div><div class="b2"></div><div class="b3"></div></div>
+    <div class="hero-inner fade-in">
+      <div class="hero-badge">🚀 الطريقة الأذكى لشراء التكنولوجيا</div>
+      <h1>قارن. تأكد. <em>وفّر.</em></h1>
+      <p class="hero-sub">اختار أي جهازين وهنقولك مين أحسن في إيه، وفين تلاقيه بأرخص سعر. بدون تعقيد.</p>
+
+      <div class="hero-compare-box">
+        <div class="hcb-title">ابدأ المقارنة الآن 👇</div>
+        <div class="hcb-row">
+          <div class="hcb-select-wrap" style="position:relative">
+            <input class="hcb-input" id="h-searchA" placeholder="الجهاز الأول..." autocomplete="off"
+              oninput="hFilter('A')" onfocus="hOpen('A')" onblur="hClose('A',300)">
+            <div class="hcb-dropdown" id="h-dropA"></div>
+            <div id="h-selA" style="margin-top:8px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 14px;display:none;align-items:center;gap:10px;color:white;">
+              <span id="h-eA" style="font-size:1.3rem;"></span>
+              <span id="h-nA" style="font-weight:700;font-size:.88rem;"></span>
+              <button onclick="hClear('A')" style="margin-right:auto;background:rgba(255,255,255,.2);border:none;color:white;border-radius:50%;width:24px;height:24px;font-size:.8rem;">✕</button>
+            </div>
+          </div>
+          <div class="vs-circle">VS</div>
+          <div class="hcb-select-wrap" style="position:relative">
+            <input class="hcb-input" id="h-searchB" placeholder="الجهاز الثاني..." autocomplete="off"
+              oninput="hFilter('B')" onfocus="hOpen('B')" onblur="hClose('B',300)">
+            <div class="hcb-dropdown" id="h-dropB"></div>
+            <div id="h-selB" style="margin-top:8px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.3);border-radius:10px;padding:10px 14px;display:none;align-items:center;gap:10px;color:white;">
+              <span id="h-eB" style="font-size:1.3rem;"></span>
+              <span id="h-nB" style="font-weight:700;font-size:.88rem;"></span>
+              <button onclick="hClear('B')" style="margin-right:auto;background:rgba(255,255,255,.2);border:none;color:white;border-radius:50%;width:24px;height:24px;font-size:.8rem;">✕</button>
+            </div>
+          </div>
+        </div>
+        <button class="hero-compare-btn" id="h-cmpBtn" onclick="heroCompare()" disabled>⚡ قارن دلوقتي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stat-item"><div class="stat-num">+500</div><div class="stat-label">جهاز في قاعدة البيانات</div></div>
+    <div class="stat-item"><div class="stat-num">+50</div><div class="stat-label">ماركة عالمية</div></div>
+    <div class="stat-item"><div class="stat-num">+10K</div><div class="stat-label">مقارنة شهرياً</div></div>
+    <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">متاجر للمقارنة</div></div>
+  </div>
+
+  <!-- Brands -->
+  <div class="section" style="padding-bottom:20px;">
+    <div class="sec-header">
+      <div class="sec-title">تصفح بالماركة</div>
+      <a class="sec-link" onclick="goTo('devices')">عرض الكل ←</a>
+    </div>
+    <div class="brands-scroll" id="home-brands"></div>
+  </div>
+
+  <!-- Latest Devices -->
+  <div class="section" style="padding-top:20px;padding-bottom:20px;">
+    <div class="sec-header">
+      <div class="sec-title">أحدث الأجهزة</div>
+      <a class="sec-link" onclick="goTo('devices')">عرض الكل ←</a>
+    </div>
+    <div class="devices-grid" id="home-devices"></div>
+  </div>
+
+  <!-- Popular Compares -->
+  <div class="section" style="padding-top:20px;padding-bottom:20px;">
+    <div class="sec-header">
+      <div class="sec-title">أشهر المقارنات</div>
+      <a class="sec-link" onclick="goTo('compare')">كل المقارنات ←</a>
+    </div>
+    <div class="compare-list" id="home-compares"></div>
+  </div>
+
+  <!-- Blog Preview -->
+  <div class="section" style="padding-top:20px;">
+    <div class="sec-header">
+      <div class="sec-title">أحدث المقالات</div>
+      <a class="sec-link" onclick="goTo('blog')">المدونة ←</a>
+    </div>
+    <div class="blog-grid" id="home-blogs"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Tech<span>Compare</span></div>
+        <p class="footer-desc">المنصة العربية الأولى لمقارنة الأجهزة الإلكترونية. نساعدك تشتري بذكاء وبأفضل سعر.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">روابط هامة</div>
+        <ul class="footer-links">
+          <li><a onclick="goTo('home')">الرئيسية</a></li>
+          <li><a onclick="goTo('about')">من نحن</a></li>
+          <li><a onclick="showToast('قريباً! 🚀')">اتصل بنا</a></li>
+          <li><a onclick="showToast('قريباً! 🚀')">سياسة الخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">الفئات</div>
+        <ul class="footer-links">
+          <li><a onclick="filterCat('هواتف')">هواتف</a></li>
+          <li><a onclick="filterCat('لابتوب')">لابتوب</a></li>
+          <li><a onclick="filterCat('سماعات')">سماعات</a></li>
+          <li><a onclick="filterCat('ساعات')">ساعات ذكية</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">المقارنة</div>
+        <ul class="footer-links">
+          <li><a onclick="goTo('compare')">قارن جهازين</a></li>
+          <li><a onclick="goTo('compare')">أشهر المقارنات</a></li>
+          <li><a onclick="goTo('blog')">المدونة التقنية</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2024 TechCompare. جميع الحقوق محفوظة.</span>
+      <div class="footer-badges">
+        <span class="f-badge">🇪🇬 صُنع في مصر</span>
+        <span class="f-badge">⚡ بني بالذكاء</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: DEVICES
+══════════════════════════════════ -->
+<div class="page" id="page-devices">
+  <div class="page-header">
+    <h1>📱 قائمة الأجهزة</h1>
+    <p>تصفح أكثر من 500 جهاز إلكتروني مع مواصفات كاملة وأسعار محدثة</p>
+  </div>
+  <div class="devices-toolbar">
+    <div class="search-input-wrap">
+      <input type="text" id="dev-search" placeholder="ابحث عن جهاز..." oninput="renderDevicesPage()" direction="rtl">
+      <span class="si">🔍</span>
+    </div>
+    <button class="filter-btn active" id="f-all" onclick="setDevFilter('all')">الكل</button>
+    <button class="filter-btn" id="f-هواتف" onclick="setDevFilter('هواتف')">📱 هواتف</button>
+    <button class="filter-btn" id="f-لابتوب" onclick="setDevFilter('لابتوب')">💻 لابتوب</button>
+    <button class="filter-btn" id="f-سماعات" onclick="setDevFilter('سماعات')">🎧 سماعات</button>
+    <button class="filter-btn" id="f-ساعات" onclick="setDevFilter('ساعات')">⌚ ساعات</button>
+  </div>
+  <div class="devices-layout">
+    <div class="sidebar" id="dev-sidebar"></div>
+    <div class="devices-content">
+      <div class="devices-sort">
+        <span class="sort-label" id="dev-count"></span>
+        <select class="sort-select" id="dev-sort" onchange="renderDevicesPage()">
+          <option value="new">الأحدث</option>
+          <option value="score">الأعلى تقييماً</option>
+          <option value="price-low">السعر: من الأقل</option>
+          <option value="price-high">السعر: من الأعلى</option>
+        </select>
+      </div>
+      <div class="devices-grid" id="dev-grid"></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2024 TechCompare. جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: COMPARE
+══════════════════════════════════ -->
+<div class="page" id="page-compare">
+  <div class="compare-selector">
+    <div class="cs-inner">
+      <h1>⚡ مقارنة الأجهزة</h1>
+      <p>اختار جهازين وهنحللهم ونقولك مين الأفضل بالظبط</p>
+      <div class="cs-boxes">
+        <div style="position:relative">
+          <label>الجهاز الأول</label>
+          <input class="cs-input" id="cs-searchA" placeholder="ابحث عن جهاز..." autocomplete="off"
+            oninput="csFilter('A')" onfocus="csOpen('A')" onblur="csClose('A',300)">
+          <div class="cs-dropdown" id="cs-dropA"></div>
+          <div class="cs-sel" id="cs-selA">
+            <span id="cs-eA" style="font-size:1.5rem;"></span>
+            <div><div class="cs-sel-name" id="cs-nA"></div><div class="cs-sel-price" id="cs-pA"></div></div>
+            <button class="cs-clear" onclick="csClear('A')">✕</button>
+          </div>
+        </div>
+        <div class="cs-vs">VS</div>
+        <div style="position:relative">
+          <label>الجهاز الثاني</label>
+          <input class="cs-input" id="cs-searchB" placeholder="ابحث عن جهاز..." autocomplete="off"
+            oninput="csFilter('B')" onfocus="csOpen('B')" onblur="csClose('B',300)">
+          <div class="cs-dropdown" id="cs-dropB"></div>
+          <div class="cs-sel" id="cs-selB">
+            <span id="cs-eB" style="font-size:1.5rem;"></span>
+            <div><div class="cs-sel-name" id="cs-nB"></div><div class="cs-sel-price" id="cs-pB"></div></div>
+            <button class="cs-clear" onclick="csClear('B')">✕</button>
+          </div>
+        </div>
+      </div>
+      <button class="cs-btn" id="cs-cmpBtn" onclick="runCompare()" disabled>⚡ قارن دلوقتي</button>
+    </div>
+  </div>
+
+  <div class="compare-result" id="compare-result"></div>
+
+  <div class="section" style="padding-top:10px;">
+    <div class="sec-header"><div class="sec-title">أشهر المقارنات</div></div>
+    <div class="compare-list" id="pop-compares"></div>
+  </div>
+
+  <footer>
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2024 TechCompare. جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: BLOG
+══════════════════════════════════ -->
+<div class="page" id="page-blog">
+  <div class="page-header">
+    <h1>📝 المدونة التقنية</h1>
+    <p>آخر أخبار التكنولوجيا، مراجعات الأجهزة، ونصائح الشراء الذكي</p>
+  </div>
+  <div class="blog-page-grid">
+    <div class="blog-main-grid" id="blog-main"></div>
+    <div class="blog-sidebar">
+      <div class="bs-card">
+        <div class="bs-title">الفئات</div>
+        <div class="bs-tags">
+          <span class="bs-tag">هواتف</span><span class="bs-tag">لابتوب</span>
+          <span class="bs-tag">سماعات</span><span class="bs-tag">iOS</span>
+          <span class="bs-tag">Android</span><span class="bs-tag">ذكاء اصطناعي</span>
+          <span class="bs-tag">ألعاب</span><span class="bs-tag">نصائح</span>
+        </div>
+      </div>
+      <div class="bs-card">
+        <div class="bs-title">أكثر المقروءة</div>
+        <div style="display:flex;flex-direction:column;gap:12px;" id="blog-popular"></div>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2024 TechCompare. جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════
+     PAGE: ABOUT
+══════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="about-hero">
+    <h1>من نحن 👋</h1>
+    <p>Tech Compare — وجهتك الأولى لمقارنة الأجهزة الإلكترونية في العالم العربي بذكاء وشفافية.</p>
+  </div>
+  <div class="about-content">
+    <div class="about-card">
+      <h2>🎯 رؤيتنا</h2>
+      <p>أن نصبح المرجع الرئيسي في المنطقة العربية لكل من يبحث عن مقارنة شاملة وموثوقة للأجهزة الإلكترونية، وتوفير منصة تجمع كل المعلومات التي يحتاجها المستخدم في مكان واحد — بدون تعقيد وبدون ضياع وقت.</p>
+    </div>
+    <div class="about-card">
+      <h2>📣 رسالتنا</h2>
+      <p>تسهيل عملية اختيار الأجهزة الإلكترونية من خلال تقديم مراجعات حيادية ومقارنات شاملة بين المنتجات المختلفة، بناءً على احتياجات وتفضيلات المستخدمين — مش على الإعلانات ومصالح الشركات.</p>
+    </div>
+    <div class="about-card">
+      <h2>💡 إيه اللي بيميزنا؟</h2>
+      <div class="about-features">
+        <div class="af-card">
+          <div class="af-icon">⚡</div>
+          <div class="af-title">مقارنات فورية</div>
+          <div class="af-desc">قارن أي جهازين في ثواني واحصل على تحليل كامل بالمميزات والعيوب.</div>
+        </div>
+        <div class="af-card">
+          <div class="af-icon">💰</div>
+          <div class="af-title">أفضل الأسعار</div>
+          <div class="af-desc">نتبع الأسعار من Amazon و Noon و Jumia عشان تلاقي أرخص سعر.</div>
+        </div>
+        <div class="af-card">
+          <div class="af-icon">🔄</div>
+          <div class="af-title">معلومات محدثة</div>
+          <div class="af-desc">بنحدث المحتوى باستمرار عشان تكون دايماً عارف آخر الأجهزة والأسعار.</div>
+        </div>
+        <div class="af-card">
+          <div class="af-icon">🇦🇷</div>
+          <div class="af-title">عربي 100%</div>
+          <div class="af-desc">منصة مصممة للمستخدم العربي بلغة سهلة وواضحة بدون مصطلحات تقنية معقدة.</div>
+        </div>
+        <div class="af-card">
+          <div class="af-icon">🛡️</div>
+          <div class="af-title">حيادية تامة</div>
+          <div class="af-desc">مراجعاتنا مش متأثرة بأي شركة أو إعلان — رأينا الحقيقي دايماً.</div>
+        </div>
+        <div class="af-card">
+          <div class="af-icon">📊</div>
+          <div class="af-title">بيانات حقيقية</div>
+          <div class="af-desc">اختبارات فعلية ومؤشر متانة حقيقي مش بس أرقام على ورق.</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-card">
+      <h2>🚀 رؤيتنا المستقبلية</h2>
+      <p>نطمح إلى توسيع نطاق خدماتنا ليشمل المزيد من الأجهزة الإلكترونية والتقنيات الحديثة، وتطوير تطبيق موبايل كامل، وإضافة محرك توصيات بالذكاء الاصطناعي يفهم احتياجاتك ويرشدك لأفضل جهاز بالنسبالك بالظبط.</p>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-bottom" style="border-top:none;padding-top:0;">
+      <span>© 2024 TechCompare. جميع الحقوق محفوظة.</span>
+    </div>
+  </footer>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   DATA
+═══════════════════════════════════════ */
+const brands = [
+  {id:'apple',icon:'🍎',name:'Apple'},
+  {id:'samsung',icon:'📡',name:'Samsung'},
+  {id:'xiaomi',icon:'📱',name:'Xiaomi'},
+  {id:'google',icon:'🔵',name:'Google'},
+  {id:'sony',icon:'🎵',name:'Sony'},
+  {id:'dell',icon:'💻',name:'Dell'},
+  {id:'lenovo',icon:'🖥️',name:'Lenovo'},
+  {id:'huawei',icon:'🌸',name:'Huawei'},
+  {id:'oppo',icon:'🟢',name:'Oppo'},
+  {id:'nothing',icon:'⚫',name:'Nothing'},
+];
+
+const devices = [
+  { id:1, emoji:'📱', brand:'Apple', brandId:'apple', name:'iPhone 15 Pro', cat:'هواتف', ram:'8 جيجا', storage:'256 جيجا', battery:'3274 mAh', camera:'48 ميجابكسل', screen:'6.1" OLED', cpu:'Apple A17 Pro', weight:'187 جرام', score:91, priceUSD:'999-1099', minPrice:31999, isNew:true,
+    pros:['معالج A17 Pro الأقوى','تصوير احترافي 4K ProRes','تحديثات iOS 6 سنوات','تيتانيوم خفيف ومتين'],
+    cons:['سعر مرتفع','بطارية صغيرة نسبياً','الشاحن مش في الكرتونة','مش بيشغل APK'],
+    stores:[{name:'Amazon Egypt',price:'32,500',best:false},{name:'Noon',price:'31,999',best:true},{name:'Jumia',price:'33,200',best:false}]
+  },
+  { id:2, emoji:'📱', brand:'Samsung', brandId:'samsung', name:'Galaxy S24 Ultra', cat:'هواتف', ram:'12 جيجا', storage:'256 جيجا', battery:'5000 mAh', camera:'200 ميجابكسل', screen:'6.8" AMOLED', cpu:'Snapdragon 8 Gen 3', weight:'232 جرام', score:89, priceUSD:'1299', minPrice:34500, isNew:true,
+    pros:['بطارية 5000 mAh ضخمة','S-Pen مدمج مجاناً','كاميرا 200 ميجابكسل','شاشة كبيرة ورهيبة'],
+    cons:['وزن 232 جرام ثقيل','سعر عالي جداً','حجم كبير للجيب','One UI كتير بلوتوير'],
+    stores:[{name:'Amazon Egypt',price:'36,000',best:false},{name:'Noon',price:'34,500',best:true},{name:'Jumia',price:'35,999',best:false}]
+  },
+  { id:3, emoji:'📱', brand:'Google', brandId:'google', name:'Pixel 9 Pro', cat:'هواتف', ram:'16 جيجا', storage:'128 جيجا', battery:'4700 mAh', camera:'50 ميجابكسل', screen:'6.3" LTPO OLED', cpu:'Google Tensor G4', weight:'221 جرام', score:88, priceUSD:'999', minPrice:28000, isNew:true,
+    pros:['Android نظيف بدون bloatware','AI features متقدمة','تحديثات 7 سنوات','كاميرا Gemini AI'],
+    cons:['Tensor G4 أقل من Snapdragon','مش منتشر في مصر','بيسخن تحت ضغط','تخزين 128 فقط في الأساسي'],
+    stores:[{name:'Amazon Egypt',price:'28,000',best:true},{name:'Noon',price:'29,500',best:false},{name:'Jumia',price:'29,000',best:false}]
+  },
+  { id:4, emoji:'💻', brand:'Apple', brandId:'apple', name:'MacBook Air M3', cat:'لابتوب', ram:'8 جيجا', storage:'256 جيجا', battery:'18 ساعة', camera:'1080p', screen:'13.6" Liquid Retina', cpu:'Apple M3', weight:'1.24 كيلو', score:93, priceUSD:'1099', minPrice:27500, isNew:false,
+    pros:['أداء M3 خرافي','بطارية 18 ساعة حقيقية','تصميم رفيع خفيف','شاشة Liquid Retina جميلة'],
+    cons:['RAM 8 جيجا بس','لا fan = بيسخن','منفذين USB-C بس','سعر مرتفع'],
+    stores:[{name:'Amazon Egypt',price:'28,999',best:false},{name:'Noon',price:'27,500',best:true},{name:'Jumia',price:'29,500',best:false}]
+  },
+  { id:5, emoji:'💻', brand:'Dell', brandId:'dell', name:'XPS 15 OLED', cat:'لابتوب', ram:'16 جيجا', storage:'512 جيجا', battery:'13 ساعة', camera:'720p', screen:'15.6" OLED 3.5K', cpu:'Intel i7-13700H', weight:'1.86 كيلو', score:84, priceUSD:'1599', minPrice:39999, isNew:false,
+    pros:['شاشة OLED 3.5K رائعة','RAM 16 جيجا واسعة','برامج وألعاب ثقيلة','هيكل ألومنيوم قوي'],
+    cons:['بطارية 13 ساعة متوسطة','وزن 1.86 كيلو','بيسخن تحت ضغط','سعر مرتفع جداً'],
+    stores:[{name:'Amazon Egypt',price:'42,000',best:false},{name:'Noon',price:'39,999',best:true},{name:'Jumia',price:'41,500',best:false}]
+  },
+  { id:6, emoji:'💻', brand:'Lenovo', brandId:'lenovo', name:'ThinkPad X1 Carbon', cat:'لابتوب', ram:'16 جيجا', storage:'512 جيجا', battery:'15 ساعة', camera:'1080p + IR', screen:'14" IPS', cpu:'Intel i7-1365U', weight:'1.12 كيلو', score:87, priceUSD:'1449', minPrice:36500, isNew:false,
+    pros:['أخف 14" في فئته','بطارية 15 ساعة ممتازة','أفضل keyboard في السوق','MIL-SPEC متانة عسكرية'],
+    cons:['شاشة IPS مش OLED','تصميم تقليدي','مش للألعاب','سعر فوق المتوسط'],
+    stores:[{name:'Amazon Egypt',price:'38,000',best:false},{name:'Noon',price:'36,500',best:true},{name:'Jumia',price:'37,999',best:false}]
+  },
+  { id:7, emoji:'🎧', brand:'Sony', brandId:'sony', name:'WH-1000XM5', cat:'سماعات', ram:'—', storage:'—', battery:'30 ساعة', camera:'—', screen:'—', cpu:'QN1 Processor', weight:'250 جرام', score:92, priceUSD:'349', minPrice:8500, isNew:false,
+    pros:['أفضل ANC في السوق','بطارية 30 ساعة','صوت Hi-Res Audio','مريحة جداً'],
+    cons:['سعر مرتفع','مش قابلة للطي','كالة الجودة','مش للرياضة'],
+    stores:[{name:'Amazon Egypt',price:'8,500',best:true},{name:'Noon',price:'8,999',best:false},{name:'Jumia',price:'9,200',best:false}]
+  },
+  { id:8, emoji:'🎧', brand:'Apple', brandId:'apple', name:'AirPods Pro 2', cat:'سماعات', ram:'—', storage:'—', battery:'6h+24h علبة', camera:'—', screen:'—', cpu:'H2 Chip', weight:'5.3 جرام', score:88, priceUSD:'249', minPrice:6500, isNew:false,
+    pros:['ANC ممتاز','Transparency Mode طبيعي','تكامل Apple مثالي','علبة MagSafe'],
+    cons:['بتخرج من الأذن','الأفضل مع iPhone','سعر مرتفع','ساعات محدودة'],
+    stores:[{name:'Amazon Egypt',price:'6,500',best:true},{name:'Noon',price:'6,999',best:false},{name:'Jumia',price:'7,200',best:false}]
+  },
+  { id:9, emoji:'📱', brand:'Xiaomi', brandId:'xiaomi', name:'Redmi Note 13 Pro+', cat:'هواتف', ram:'12 جيجا', storage:'256 جيجا', battery:'5000 mAh', camera:'200 ميجابكسل', screen:'6.67" AMOLED', cpu:'Dimensity 7200 Ultra', weight:'204 جرام', score:80, priceUSD:'349', minPrice:8500, isNew:true,
+    pros:['سعر ممتاز مقارنة بالمواصفات','شاشة AMOLED جميلة','شحن 120W سريع جداً','بطارية 5000 mAh'],
+    cons:['MIUI فيها إعلانات','معالج متوسط','تحديثات محدودة','كاميرا متوسطة فعلياً'],
+    stores:[{name:'Amazon Egypt',price:'9,000',best:false},{name:'Noon',price:'8,500',best:true},{name:'Jumia',price:'9,200',best:false}]
+  },
+  { id:10, emoji:'⌚', brand:'Apple', brandId:'apple', name:'Apple Watch Series 9', cat:'ساعات', ram:'—', storage:'—', battery:'18 ساعة', camera:'—', screen:'45mm Always-On LTPO', cpu:'S9 SiP', weight:'51.5 جرام', score:89, priceUSD:'399', minPrice:11500, isNew:false,
+    pros:['أفضل تتبع صحي','Double Tap جديد','Always-On Display','watchOS سلس'],
+    cons:['بطارية يوم واحد','iPhone فقط','سعر مرتفع','مش للأندرويد'],
+    stores:[{name:'Amazon Egypt',price:'12,000',best:false},{name:'Noon',price:'11,500',best:true},{name:'Jumia',price:'12,200',best:false}]
+  },
+  { id:11, emoji:'📱', brand:'Samsung', brandId:'samsung', name:'Galaxy A55', cat:'هواتف', ram:'8 جيجا', storage:'128 جيجا', battery:'5000 mAh', camera:'50 ميجابكسل', screen:'6.6" AMOLED', cpu:'Exynos 1480', weight:'213 جرام', score:76, priceUSD:'449', minPrice:11000, isNew:true,
+    pros:['سعر معقول','شاشة AMOLED جميلة','IP67 مقاوم للماء','بطارية كبيرة'],
+    cons:['Exynos أبطأ من Snapdragon','تحديثات محدودة','كاميرا متوسطة','تصميم عادي'],
+    stores:[{name:'Amazon Egypt',price:'11,500',best:false},{name:'Noon',price:'11,000',best:true},{name:'Jumia',price:'11,800',best:false}]
+  },
+  { id:12, emoji:'📱', brand:'Nothing', brandId:'nothing', name:'Phone (2a)', cat:'هواتف', ram:'12 جيجا', storage:'256 جيجا', battery:'5000 mAh', camera:'50 ميجابكسل', screen:'6.7" AMOLED', cpu:'Dimensity 7200 Pro', weight:'190 جرام', score:79, priceUSD:'349', minPrice:8999, isNew:true,
+    pros:['تصميم فريد شفاف','Glyph Interface مميز','NothingOS نظيف','بطارية كبيرة وشحن 45W'],
+    cons:['كاميرا متوسطة','معالج متوسط','مش في كل الأسواق','مميزات Glyph محدودة'],
+    stores:[{name:'Amazon Egypt',price:'9,500',best:false},{name:'Noon',price:'8,999',best:true},{name:'Jumia',price:'9,800',best:false}]
+  },
+];
+
+const popularCompares = [
+  {d1:1,d2:2,views:'٢٣ ألف مشاهدة'},
+  {d1:4,d2:5,views:'١٨ ألف مشاهدة'},
+  {d1:7,d2:8,views:'١٥ ألف مشاهدة'},
+  {d1:1,d2:3,views:'١٢ ألف مشاهدة'},
+];
+
+const blogPosts = [
+  {id:1,emoji:'📱',cat:'هواتف',title:'أفضل 5 هواتف في 2024 بأسعار مختلفة',excerpt:'دليلك الشامل لأفضل الهواتف المتاحة في السوق المصري من كل الفئات السعرية.',date:'١٥ مارس ٢٠٢٤',bg:'linear-gradient(135deg,#667eea,#764ba2)',reads:'5.2K'},
+  {id:2,emoji:'💻',cat:'لابتوب',title:'MacBook vs Windows: مين الأفضل ليك؟',excerpt:'مقارنة شاملة بين نظام macOS و Windows تساعدك تختار الأنسب لاحتياجاتك.',date:'١٠ مارس ٢٠٢٤',bg:'linear-gradient(135deg,#f093fb,#f5576c)',reads:'4.8K'},
+  {id:3,emoji:'🎧',cat:'سماعات',title:'دليل شراء السماعات: ANC vs Open-back',excerpt:'إيه الفرق بين السماعات بالعزل الصوتي والمفتوحة؟ ومين يحتاج إيه؟',date:'٥ مارس ٢٠٢٤',bg:'linear-gradient(135deg,#4facfe,#00f2fe)',reads:'3.1K'},
+  {id:4,emoji:'🔮',cat:'ذكاء اصطناعي',title:'كيف يغير الذكاء الاصطناعي عالم الهواتف؟',excerpt:'من المعالجات الذكية لتحرير الصور تلقائياً — AI بقى في كل حاجة.',date:'١ مارس ٢٠٢٤',bg:'linear-gradient(135deg,#43e97b,#38f9d7)',reads:'6.7K'},
+];
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let currentPage = 'home';
+let devFilter = 'all';
+let devBrand = 'all';
+let csSel = {A:null, B:null};
+let hSel = {A:null, B:null};
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+function goTo(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const navEl = document.getElementById('nav-'+page);
+  if(navEl) navEl.classList.add('active');
+  currentPage = page;
+  window.scrollTo(0,0);
+  if(page==='devices') renderDevicesPage();
+  if(page==='compare') renderPopCompares();
+  if(page==='blog') renderBlog();
+}
+
+function filterCat(cat) { devFilter=cat; goTo('devices'); }
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+/* ═══════════════════════════════════════
+   RENDER HOME
+═══════════════════════════════════════ */
+function renderHome() {
+  // Brands
+  document.getElementById('home-brands').innerHTML = brands.map(b => `
+    <div class="brand-chip" onclick="filterCat('all'); devBrand='${b.id}'; goTo('devices');">
+      <span class="bi">${b.icon}</span><span class="bn">${b.name}</span>
+    </div>`).join('');
+
+  // Latest Devices (8)
+  document.getElementById('home-devices').innerHTML = devices.slice(0,8).map(d => deviceCardHTML(d)).join('');
+
+  // Popular Compares
+  document.getElementById('home-compares').innerHTML = popularCompares.map(c => compareRowHTML(c)).join('');
+
+  // Blog
+  document.getElementById('home-blogs').innerHTML = blogPosts.map(b => `
+    <div class="blog-card" onclick="showToast('قريباً — المقال كامل! 📖')">
+      <div class="blog-thumb" style="background:${b.bg}">${b.emoji}</div>
+      <div class="blog-body">
+        <div class="blog-cat">${b.cat}</div>
+        <div class="blog-title">${b.title}</div>
+        <div class="blog-date">📅 ${b.date} · 👁 ${b.reads}</div>
+      </div>
+    </div>`).join('');
+
+  // Hero dropdowns
+  hRenderDrop('A'); hRenderDrop('B');
+}
+
+function deviceCardHTML(d) {
+  return `<div class="device-card" onclick="quickCompare(${d.id})">
+    <div class="dc-img-wrap">
+      ${d.isNew ? '<span class="dc-new-badge">جديد</span>' : ''}
+      <span style="font-size:4rem;">${d.emoji}</span>
+    </div>
+    <div class="dc-body">
+      <div class="dc-brand">${d.brand}</div>
+      <div class="dc-name">${d.name}</div>
+      <div class="dc-price">من ${d.minPrice.toLocaleString('ar-EG')} جنيه</div>
+      <div class="dc-score">
+        <div class="dc-score-bar"><div class="dc-score-fill" style="width:${d.score}%"></div></div>
+        <span class="dc-score-num">${d.score}/100</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function compareRowHTML(c) {
+  const d1 = devices.find(d=>d.id===c.d1), d2 = devices.find(d=>d.id===c.d2);
+  if(!d1||!d2) return '';
+  return `<div class="compare-row" onclick="startCompare(${d1.id},${d2.id})">
+    <div class="cr-devices">
+      <span class="cr-emoji">${d1.emoji}</span>
+      <span class="cr-vs">VS</span>
+      <span class="cr-emoji">${d2.emoji}</span>
+    </div>
+    <div class="cr-info">
+      <div class="cr-name">${d1.brand} ${d1.name} vs ${d2.brand} ${d2.name}</div>
+      <div class="cr-meta">👁 ${c.views}</div>
+    </div>
+    <span class="cr-arrow">←</span>
+  </div>`;
+}
+
+function quickCompare(id) {
+  csSel.A = devices.find(d=>d.id===id);
+  csSel.B = null;
+  goTo('compare');
+  if(csSel.A) {
+    document.getElementById('cs-nA').textContent = `${csSel.A.brand} ${csSel.A.name}`;
+    document.getElementById('cs-pA').textContent = `من ${csSel.A.minPrice.toLocaleString('ar-EG')} جنيه`;
+    document.getElementById('cs-eA').textContent = csSel.A.emoji;
+    document.getElementById('cs-selA').classList.add('show');
+    updateCsBtn();
+  }
+}
+
+function startCompare(id1, id2) {
+  csSel.A = devices.find(d=>d.id===id1);
+  csSel.B = devices.find(d=>d.id===id2);
+  goTo('compare');
+  setCsSel('A'); setCsSel('B');
+  updateCsBtn();
+  setTimeout(runCompare, 300);
+}
+
+/* ═══════════════════════════════════════
+   DEVICES PAGE
+═══════════════════════════════════════ */
+function setDevFilter(f) {
+  devFilter = f;
+  document.querySelectorAll('[id^="f-"]').forEach(b => b.classList.remove('active'));
+  document.getElementById('f-'+f).classList.add('active');
+  renderDevicesPage();
+}
+
+function renderDevicesPage() {
+  const q = (document.getElementById('dev-search')?.value||'').toLowerCase();
+  const sort = document.getElementById('dev-sort')?.value || 'new';
+  let filtered = devices.filter(d => {
+    const catOk = devFilter==='all' || d.cat===devFilter;
+    const brandOk = devBrand==='all' || d.brandId===devBrand;
+    const qOk = !q || d.name.toLowerCase().includes(q) || d.brand.toLowerCase().includes(q);
+    return catOk && brandOk && qOk;
+  });
+  if(sort==='score') filtered.sort((a,b)=>b.score-a.score);
+  else if(sort==='price-low') filtered.sort((a,b)=>a.minPrice-b.minPrice);
+  else if(sort==='price-high') filtered.sort((a,b)=>b.minPrice-a.minPrice);
+
+  document.getElementById('dev-count').textContent = `${filtered.length} جهاز`;
+  document.getElementById('dev-grid').innerHTML = filtered.map(d=>deviceCardHTML(d)).join('') || '<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);">مش لاقيناش 😕 جرب بحث تاني</div>';
+
+  // Sidebar
+  const cats = ['هواتف','لابتوب','سماعات','ساعات'];
+  const catIcons = {'هواتف':'📱','لابتوب':'💻','سماعات':'🎧','ساعات':'⌚'};
+  document.getElementById('dev-sidebar').innerHTML = `
+    <div class="sidebar-section">
+      <div class="sidebar-title">الفئات</div>
+      <div class="sidebar-item ${devFilter==='all'?'active':''}" onclick="setDevFilter('all')">
+        <span class="si-icon">🔍</span> الكل <span class="si-count">${devices.length}</span>
+      </div>
+      ${cats.map(c=>`<div class="sidebar-item ${devFilter===c?'active':''}" onclick="setDevFilter('${c}')">
+        <span class="si-icon">${catIcons[c]}</span> ${c}
+        <span class="si-count">${devices.filter(d=>d.cat===c).length}</span>
+      </div>`).join('')}
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">الماركات</div>
+      <div class="sidebar-item ${devBrand==='all'?'active':''}" onclick="devBrand='all';renderDevicesPage()">
+        <span class="si-icon">🌐</span> الكل <span class="si-count">${devices.length}</span>
+      </div>
+      ${brands.filter(b=>devices.some(d=>d.brandId===b.id)).map(b=>`
+        <div class="sidebar-item ${devBrand===b.id?'active':''}" onclick="devBrand='${b.id}';renderDevicesPage()">
+          <span class="si-icon">${b.icon}</span> ${b.name}
+          <span class="si-count">${devices.filter(d=>d.brandId===b.id).length}</span>
+        </div>`).join('')}
+    </div>`;
+}
+
+/* ═══════════════════════════════════════
+   HERO DROPDOWN
+═══════════════════════════════════════ */
+function hRenderDrop(side, q='') {
+  const el = document.getElementById('h-drop'+side);
+  const filtered = devices.filter(d => !q || d.name.toLowerCase().includes(q.toLowerCase()) || d.brand.toLowerCase().includes(q.toLowerCase()) || d.cat.includes(q));
+  el.innerHTML = filtered.map(d=>`
+    <div class="hcb-di" onmousedown="hSelect('${side}',${d.id})">
+      <span class="de">${d.emoji}</span>
+      <div><div class="dn">${d.brand} ${d.name}</div><div class="db">${d.cat} · من ${d.minPrice.toLocaleString('ar-EG')} جنيه</div></div>
+    </div>`).join('') || '<div style="padding:14px;text-align:center;color:var(--muted);font-size:.85rem;">مش لاقيناش 😕</div>';
+  el.classList.add('open');
+}
+function hFilter(s){hRenderDrop(s,document.getElementById('h-search'+s).value);}
+function hOpen(s){hRenderDrop(s,document.getElementById('h-search'+s).value);}
+function hClose(s,d){setTimeout(()=>document.getElementById('h-drop'+s).classList.remove('open'),d);}
+function hSelect(side, id) {
+  hSel[side] = devices.find(d=>d.id===id);
+  document.getElementById('h-search'+side).value='';
+  document.getElementById('h-drop'+side).classList.remove('open');
+  document.getElementById('h-e'+side).textContent = hSel[side].emoji;
+  document.getElementById('h-n'+side).textContent = `${hSel[side].brand} ${hSel[side].name}`;
+  document.getElementById('h-sel'+side).style.display='flex';
+  document.getElementById('h-cmpBtn').disabled = !(hSel.A && hSel.B && hSel.A.id!==hSel.B.id);
+}
+function hClear(side){
+  hSel[side]=null;
+  document.getElementById('h-sel'+side).style.display='none';
+  document.getElementById('h-search'+side).value='';
+  document.getElementById('h-cmpBtn').disabled=true;
+}
+function heroCompare(){
+  if(!hSel.A||!hSel.B) return;
+  csSel.A=hSel.A; csSel.B=hSel.B;
+  goTo('compare');
+  setCsSel('A'); setCsSel('B');
+  updateCsBtn();
+  setTimeout(runCompare,300);
+}
+
+/* ═══════════════════════════════════════
+   COMPARE PAGE DROPDOWNS
+═══════════════════════════════════════ */
+function csRenderDrop(side, q='') {
+  const el = document.getElementById('cs-drop'+side);
+  const filtered = devices.filter(d => !q || d.name.toLowerCase().includes(q.toLowerCase()) || d.brand.toLowerCase().includes(q.toLowerCase()));
+  el.innerHTML = filtered.map(d=>`
+    <div class="cs-di" onmousedown="csSelectD('${side}',${d.id})">
+      <span style="font-size:1.3rem;">${d.emoji}</span>
+      <div><div style="font-size:.88rem;font-weight:700;">${d.brand} ${d.name}</div><div style="font-size:.75rem;color:var(--muted);">${d.cat} · من ${d.minPrice.toLocaleString('ar-EG')} جنيه</div></div>
+    </div>`).join('') || '<div style="padding:14px;text-align:center;color:var(--muted);">مش لاقيناش 😕</div>';
+  el.classList.add('open');
+}
+function csFilter(s){csRenderDrop(s,document.getElementById('cs-search'+s).value);}
+function csOpen(s){csRenderDrop(s,document.getElementById('cs-search'+s).value);}
+function csClose(s,d){setTimeout(()=>document.getElementById('cs-drop'+s).classList.remove('open'),d);}
+function csSelectD(side,id){
+  csSel[side]=devices.find(d=>d.id===id);
+  document.getElementById('cs-search'+side).value='';
+  document.getElementById('cs-drop'+side).classList.remove('open');
+  setCsSel(side); updateCsBtn();
+}
+function setCsSel(side){
+  const d=csSel[side]; if(!d) return;
+  document.getElementById('cs-e'+side).textContent=d.emoji;
+  document.getElementById('cs-n'+side).textContent=`${d.brand} ${d.name}`;
+  document.getElementById('cs-p'+side).textContent=`من ${d.minPrice.toLocaleString('ar-EG')} جنيه`;
+  document.getElementById('cs-sel'+side).classList.add('show');
+}
+function csClear(side){
+  csSel[side]=null;
+  document.getElementById('cs-sel'+side).classList.remove('show');
+  document.getElementById('cs-search'+side).value='';
+  updateCsBtn();
+  document.getElementById('compare-result').innerHTML='';
+}
+function updateCsBtn(){
+  document.getElementById('cs-cmpBtn').disabled=!(csSel.A&&csSel.B&&csSel.A.id!==csSel.B.id);
+}
+
+/* ═══════════════════════════════════════
+   COMPARE LOGIC
+═══════════════════════════════════════ */
+function runCompare(){
+  const a=csSel.A, b=csSel.B; if(!a||!b) return;
+  const winner = a.score>=b.score ? a : b;
+  const loser  = a.score>=b.score ? b : a;
+  const diff = Math.abs(a.score-b.score);
+  const verdict = diff<=3?'الاتنين متقاربين جداً':diff<=8?'أفضل بفارق واضح':'أفضل بشكل كبير';
+  const priceA=a.minPrice, priceB=b.minPrice;
+  const cheaper = priceA<=priceB ? a : b;
+
+  const specs = [
+    {key:'ram',label:'الرام'},{key:'storage',label:'التخزين'},
+    {key:'battery',label:'البطارية'},{key:'camera',label:'الكاميرا'},
+    {key:'screen',label:'الشاشة'},{key:'cpu',label:'المعالج'},{key:'weight',label:'الوزن'},
+  ];
+
+  function specTable(d, isWinner) {
+    return specs.filter(s=>d[s.key]!=='—').map(s=>
+      `<tr class="${isWinner?'better':''}"><td>${s.label}</td><td>${d[s.key]}</td></tr>`
+    ).join('');
+  }
+
+  function card(d, isWinner) {
+    return `<div class="rc ${isWinner?'winner':''}">
+      ${isWinner?'<span class="winner-tag">🏆 الأفضل</span>':''}
+      <div class="rc-top">
+        <div class="rc-emoji">${d.emoji}</div>
+        <div><div class="rc-name">${d.brand} ${d.name}</div><div class="rc-brand">${d.cat}</div></div>
+        <div class="rc-price">${d.stores.find(s=>s.best).price} ج</div>
+      </div>
+      <table class="specs-table">${specTable(d,isWinner)}</table>
+      <div class="pros-cons">
+        <div class="pc-box pros"><div class="pc-title">✅ المميزات</div><ul class="pc-list">${d.pros.map(p=>`<li>◆ ${p}</li>`).join('')}</ul></div>
+        <div class="pc-box cons"><div class="pc-title">❌ العيوب</div><ul class="pc-list">${d.cons.map(c=>`<li>◆ ${c}</li>`).join('')}</ul></div>
+      </div>
+      <div class="score-wrap">
+        <div class="score-top"><span>التقييم الكلي</span><span class="score-num">${d.score}/100</span></div>
+        <div class="score-track"><div class="score-fill" style="width:0%" data-w="${d.score}%"></div></div>
+      </div>
+    </div>`;
+  }
+
+  const html = `
+    <div class="winner-strip fade-in">
+      <span class="ws-icon">🏆</span>
+      <div class="ws-text">
+        <strong>${winner.brand} ${winner.name} هو الأفضل</strong>
+        <span>${verdict} · اشتريه من ${winner.stores.find(s=>s.best).name} بـ ${winner.stores.find(s=>s.best).price} جنيه</span>
+      </div>
+    </div>
+    <div class="result-grid fade-in">
+      ${card(a, a.id===winner.id)}
+      ${card(b, b.id===winner.id)}
+    </div>
+    <div class="price-strip fade-in">
+      <div class="sec-title">💰 مقارنة الأسعار في المتاجر</div>
+      <table class="ptable">
+        <tr>
+          <th>المتجر</th>
+          <th style="text-align:center">${a.name}</th>
+          <th style="text-align:center">${b.name}</th>
+        </tr>
+        ${['Amazon Egypt','Noon','Jumia'].map(store=>{
+          const pa=a.stores.find(s=>s.name===store);
+          const pb=b.stores.find(s=>s.name===store);
+          return `<tr>
+            <td><span class="sn">${store}</span></td>
+            <td style="text-align:center"><span class="pt">${pa.price} جنيه</span>${pa.best?'<br><span class="best-tag">✨ أرخص</span>':''}</td>
+            <td style="text-align:center"><span class="pt">${pb.price} جنيه</span>${pb.best?'<br><span class="best-tag">✨ أرخص</span>':''}</td>
+          </tr>`;
+        }).join('')}
+      </table>
+    </div>
+    <div class="verdict fade-in">
+      <div class="sec-title">📋 خلاصة القرار</div>
+      <div class="verdict-row">
+        <div class="verdict-card"><div class="vc-icon">🏆</div><div class="vc-label">الأفضل أداءً</div><div class="vc-val">${winner.name}</div></div>
+        <div class="verdict-card"><div class="vc-icon">💰</div><div class="vc-label">أرخص سعر</div><div class="vc-val">${cheaper.name}</div></div>
+        <div class="verdict-card"><div class="vc-icon">⚖️</div><div class="vc-label">فارق التقييم</div><div class="vc-val">${diff} نقطة</div></div>
+      </div>
+    </div>`;
+
+  const res = document.getElementById('compare-result');
+  res.innerHTML = html;
+  setTimeout(()=>{
+    res.querySelectorAll('.score-fill').forEach(el=>el.style.width=el.dataset.w);
+    res.scrollIntoView({behavior:'smooth',block:'start'});
+  },200);
+}
+
+function renderPopCompares(){
+  document.getElementById('pop-compares').innerHTML = popularCompares.map(c=>compareRowHTML(c)).join('');
+  csRenderDrop('A'); csRenderDrop('B');
+}
+
+/* ═══════════════════════════════════════
+   BLOG
+═══════════════════════════════════════ */
+function renderBlog(){
+  document.getElementById('blog-main').innerHTML = blogPosts.map(b=>`
+    <div class="blog-article" onclick="showToast('قريباً — المقال كامل! 📖')">
+      <div class="ba-thumb" style="background:${b.bg}">${b.emoji}</div>
+      <div class="ba-body">
+        <div class="ba-cat">${b.cat}</div>
+        <div class="ba-title">${b.title}</div>
+        <div class="ba-excerpt">${b.excerpt}</div>
+        <div class="ba-meta">📅 ${b.date} · 👁 ${b.reads} قراءة</div>
+      </div>
+    </div>`).join('');
+  document.getElementById('blog-popular').innerHTML = blogPosts.map(b=>`
+    <div style="display:flex;gap:10px;align-items:center;cursor:pointer;" onclick="showToast('قريباً! 📖')">
+      <div style="width:48px;height:48px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:${b.bg};flex-shrink:0;">${b.emoji}</div>
+      <div>
+        <div style="font-size:.82rem;font-weight:700;color:var(--dark);line-height:1.3;">${b.title}</div>
+        <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">👁 ${b.reads}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ═══════════════════════════════════════
+   MOBILE MENU
+═══════════════════════════════════════ */
+function toggleMobileMenu(){showToast('📱 القائمة قريباً!');}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+renderHome();
+</script>
+</body>
+</html>
